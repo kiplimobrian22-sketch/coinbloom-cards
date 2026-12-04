@@ -39,6 +39,7 @@ export type Database = {
           user_id: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           admin_result_amount?: number | null
@@ -110,6 +111,7 @@ export type Database = {
           user_id: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           admin_result_amount?: number | null
@@ -157,6 +159,7 @@ export type Database = {
           id: number
           last_ping: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           last_ping?: string
@@ -187,6 +190,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           country?: Database["public"]["Enums"]["country_code"]
           created_at?: string | null
@@ -239,6 +243,7 @@ export type Database = {
           referred_user_id: string
           referrer_user_id: string
         }
+        ComputedFields: never
         Insert: {
           bonus_amount?: number | null
           bonus_currency?: Database["public"]["Enums"]["currency_code"] | null
@@ -276,6 +281,7 @@ export type Database = {
           type: Database["public"]["Enums"]["transaction_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           admin_user_id?: string | null
@@ -312,6 +318,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string | null
@@ -337,7 +344,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_current_user_admin: { Args: never; Returns: boolean }
+      is_current_user_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       country_code:
